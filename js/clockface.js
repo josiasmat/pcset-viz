@@ -254,7 +254,6 @@ function drawVisualization(options = {}) {
     }
 
     viz.polygon.style.display = (config.polygon) ? "inline" : "none";
-
     
     if ( polygon_update_timer ) clearTimeout(polygon_update_timer);
     polygon_update_timer = setTimeout(() => {
@@ -295,6 +294,10 @@ function drawPolygon() {
         // No animation
         state.polygon = normal_array;
     } else switch ( state.last_op ? state.last_op[0] : null ) {
+        case "M":
+        case "Mn":
+            state.polygon = state.pcset.normal.shiftedTo(state.polygon[0]).toArray();
+            break;
         // Compute best transition between points
         case "T":
         case "Tn":
@@ -334,7 +337,7 @@ function drawPolygon() {
             state.polygon = new_polygon;
     }
 
-    // Correct polygon if necessary
+    // Fix polygon if necessary
     if ( arraysSameElements(normal_array, state.polygon) ) {
         if ( state.last_op == null ) {
             let direction_aggregate = 0;
@@ -356,6 +359,9 @@ function drawPolygon() {
         //console.log(`Error detected in polygon: normal is [${normal_array.toString()}], polygon is [${state.polygon.toString()}]`);
         state.polygon = Array.from(normal_array);
     }
+
+    if ( config.fifths )
+        state.polygon.sort((a,b) => mod12(a*7)-mod12(b*7));
 
     let points = [];
     for ( let pc of state.polygon) {
