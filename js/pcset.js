@@ -719,8 +719,7 @@ class PcSet {
 
     shiftedTo(pc) {
         const i = this.indexOf(pc)
-        if ( i != -1 )
-            return this.shifted(i);
+        return (i != -1) ? this.shifted(i) : this.clone();
     }
 
     shift(n) {
