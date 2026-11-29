@@ -359,6 +359,7 @@ function updateInterfaceFromConfig() {
     document.getElementById("chk-note-names").checked = config.note_names;
     document.getElementById("chk-polygon").checked = config.polygon;
     document.getElementById("chk-sym-axes").checked = config.symmetry_axes;
+    document.getElementById("chk-fifths").checked = config.fifths;
     document.querySelector(`input[name="theme"][value="${config.theme}"]`).checked = true;
     document.querySelector(`input[name="font"][value="${config.font}"]`).checked = true;
     document.getElementById("chk-sound-midi").checked = config.sound_midi;
@@ -383,11 +384,10 @@ function updateConfigFromInterface() {
     config.note_names = document.getElementById("chk-note-names").checked;
     config.polygon = document.getElementById("chk-polygon").checked;
     config.symmetry_axes = document.getElementById("chk-sym-axes").checked;
-    const fifths = document.getElementById("chk-fifths").checked;
-    if ( config.fifths != fifths ) {
-        config.fifths = fifths;
+    const fifths_before = config.fifths;
+    config.fifths = document.getElementById("chk-fifths").checked;
+    if ( config.fifths != fifths_before )
         createMainClockfaceSvg(document.getElementById("visualization-svg"));
-    }
     config.theme = document.querySelector('input[name="theme"]:checked').value;
     config.font = document.querySelector('input[name="font"]:checked').value;
     config.sound_midi = document.getElementById("chk-sound-midi").checked;
