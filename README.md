@@ -12,7 +12,7 @@ Visit https://josiasmat.github.io/pcset-viz/
 
 Requires [Node.js](https://nodejs.org/) and [NPM](https://www.npmjs.com/).
 
-1. [Download the repository as a ZIP file](./archive/refs/heads/main.zip) or clone it using Git.
+1. [Download the repository as a ZIP file](https://github.com/josiasmat/pcset-viz/zipball/main/) or clone it using Git.
 2. Navigate to the project directory in a terminal.
 3. Run `npm start` to start the local server. A browser should open automatically. If not, visit http://localhost:8000 in your browser.
 
