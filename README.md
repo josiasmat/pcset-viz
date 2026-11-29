@@ -8,6 +8,14 @@ Interactive web tool for visualizing, manipulating, and exploring pitch-class se
 
 Visit https://josiasmat.github.io/pcset-viz/
 
+## Running locally
+
+Requires [Node.js and NPM](https://www.npmjs.com/).
+
+1. [Download the repository as a ZIP file](archive/refs/heads/main.zip) or clone it using Git.
+2. Navigate to the project directory in a terminal.
+3. Run `npm start` to start the local server. A browser should open automatically. If not, visit http://localhost:8000 in your browser.
+
 ## More info
 
 Contact me: josiasmatschulat@outlook.com
